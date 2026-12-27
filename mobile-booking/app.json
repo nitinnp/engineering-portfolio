@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Field visits",
+    "slug": "field-visits",
+    "version": "1.0.0",
+    "platforms": ["ios", "android", "web"],
+    "experiments": { "baseUrl": "/engineering-portfolio/mobile" }
+  }
+}

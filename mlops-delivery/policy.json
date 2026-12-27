@@ -1,0 +1,23 @@
+{
+  "training": {
+    "last_training_sequence": 360,
+    "epochs": 600,
+    "learning_rate": 0.2,
+    "l2": 0.01,
+    "classification_threshold": 0.5,
+    "baseline_wait_minutes": 120
+  },
+  "promotion": {
+    "min_holdout": 100,
+    "min_per_class": 20,
+    "min_recall": 0.65,
+    "min_accuracy_gain": 0.03,
+    "min_brier_reduction": 0.02
+  },
+  "monitoring": {
+    "min_batch": 100,
+    "max_feature_shift_sd": 0.5,
+    "max_score_shift": 0.10,
+    "max_flag_rate_shift": 0.12
+  }
+}

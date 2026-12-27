@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {"id": "business", "segment": "Business", "states": "*", "team": "Business sales"},
+    {"id": "personal-ne", "segment": "Personal", "states": ["NJ", "NY"], "team": "Northeast"},
+    {"id": "personal-ca", "segment": "Personal", "states": ["CA"], "team": "West"}
+  ],
+  "leads": [
+    {"id": "L-01", "state": "NJ", "segment": "Business"},
+    {"id": "L-02", "state": "CA", "segment": "Personal"},
+    {"id": "L-03", "state": "NY", "segment": "Personal"},
+    {"id": "L-04", "state": "TX", "segment": "Business"},
+    {"id": "L-05", "state": null, "segment": "Personal"}
+  ]
+}

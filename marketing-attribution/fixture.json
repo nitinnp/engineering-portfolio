@@ -1,0 +1,27 @@
+{
+  "lookback_days": 30,
+  "visits": [
+    {"id": "V01", "visitor": "A", "at": "2026-05-01T09:00:00Z", "url": "/plans?utm_source=Search&utm_medium=CPC&utm_campaign=spring"},
+    {"id": "V02", "visitor": "A", "at": "2026-05-03T09:00:00Z", "url": "/compare?utm_campaign=renewals&utm_medium=email&utm_source=newsletter"},
+    {"id": "V03", "visitor": "A", "at": "2026-05-04T08:00:00Z", "url": "/checkout"},
+    {"id": "V04", "visitor": "B", "at": "2026-05-05T15:30:00Z", "url": "/plans?utm_source=search&utm_medium=cpc&utm_campaign=Spring"},
+    {"id": "V05", "visitor": "C", "at": "2026-05-05T16:00:00Z", "url": "/pricing"},
+    {"id": "V06", "visitor": "D", "at": "2026-04-01T00:00:00Z", "url": "/plans?utm_source=search&utm_medium=cpc&utm_campaign=spring"},
+    {"id": "V07", "visitor": "E", "at": "2026-05-06T08:00:00Z", "url": "/offer?utm_source=partner&utm_medium=referral"},
+    {"id": "V08", "visitor": "F", "at": "2026-05-06T12:10:00Z", "url": "/offer?utm_source=community&utm_medium=social&utm_campaign=launch"},
+    {"id": "V09", "visitor": "B", "at": "2026-05-10T12:10:00Z", "url": "/offer?utm_source=community&utm_medium=social&utm_campaign=launch"}
+  ],
+  "orders": [
+    {"id": "O01", "visitor": "A", "at": "2026-05-04T09:00:00Z", "gross_cents": 24000, "refund_cents": 2000},
+    {"id": "O02", "visitor": "B", "at": "2026-05-05T16:00:00Z", "gross_cents": 18000, "refund_cents": 0},
+    {"id": "O03", "visitor": "C", "at": "2026-05-05T16:50:00Z", "gross_cents": 5000, "refund_cents": 0},
+    {"id": "O04", "visitor": "D", "at": "2026-05-06T12:30:00Z", "gross_cents": 12000, "refund_cents": 0},
+    {"id": "O05", "visitor": "E", "at": "2026-05-06T15:00:00Z", "gross_cents": 7500, "refund_cents": 0},
+    {"id": "O06", "visitor": "F", "at": "2026-05-07T09:00:00Z", "gross_cents": 10000, "refund_cents": 10000}
+  ],
+  "spend": [
+    {"source": "search", "medium": "cpc", "campaign": "spring", "cents": 6000},
+    {"source": "newsletter", "medium": "email", "campaign": "renewals", "cents": 2000},
+    {"source": "display", "medium": "banner", "campaign": "retarget", "cents": 3000}
+  ]
+}

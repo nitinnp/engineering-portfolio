@@ -1,0 +1,119 @@
+<a class="jump" href="#review">Skip to review</a>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><i aria-hidden="true"></i>Release desk</div>
+    <div class="context">Platform engineering</div>
+    <span class="demo">Simulation</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">January 12–16, 2026 &nbsp; / &nbsp; Eastern time</p>
+      <h1 id="title">Release readiness</h1>
+      <p>Review planned changes and resolve open checks before approval.</p>
+    </div>
+    <button type="button" class="plain" (click)="reset()">Reset demo</button>
+  </section>
+  <section class="summary" aria-label="Release summary">
+    <div class="metric">
+      <span>Checks complete</span>
+      <strong>{{ completed() }} <small>of {{ totalChecks() }}</small></strong>
+      <progress [value]="completed()" [max]="totalChecks()" aria-label="Checks complete"></progress>
+    </div>
+    <div class="metric"><span>On hold</span><strong class="warn">{{ count('On hold') }}</strong></div>
+    <div class="metric"><span>Ready for approval</span><strong>{{ count('Ready') }}</strong></div>
+    <div class="metric"><span>Approved</span><strong>{{ approved() }} <small>of {{ queue().length }}</small></strong></div>
+  </section>
+  <nav aria-label="Filter changes by status">
+    @for (item of filters; track item) {
+      <button type="button" [attr.aria-pressed]="filter() === item" (click)="chooseFilter(item)">
+        {{ item }} <span>{{ count(item) }}</span>
+      </button>
+    }
+  </nav>
+  <div class="layout">
+    <section class="panel list" aria-labelledby="queue-title">
+      <div class="section-title">
+        <h2 id="queue-title">Change queue</h2><span>By start time</span>
+      </div>
+      @for (row of visible(); track row.id) {
+        <button type="button" class="row" (click)="choose(row)"
+                [attr.aria-pressed]="active()?.id === row.id" aria-controls="review">
+          <span class="split"><span class="mono">{{ row.id }}</span>
+            <span class="tag" [attr.data-status]="status(row)">{{ status(row) }}</span>
+          </span>
+          <strong>{{ row.title }}</strong>
+          <span class="split caption">
+            <span>{{ row.window }}</span><span>{{ row.risk }} risk</span>
+          </span>
+        </button>
+      } @empty {
+        <p class="empty">No changes match this filter.</p>
+      }
+    </section>
+    <section class="panel review" id="review" tabindex="-1" aria-labelledby="selection">
+      @if (active(); as row) {
+        <div class="split">
+          <span class="mono">{{ row.id }} &nbsp; / &nbsp; {{ row.window }} ET</span>
+          <span class="tag" [attr.data-status]="status(row)">{{ status(row) }}</span>
+        </div>
+        <h2 id="selection">{{ row.title }}</h2>
+        <p class="metadata">{{ row.owner }} <span aria-hidden="true">·</span> {{ row.risk }} risk</p>
+        <div class="decision" [class.recheck]="!!row.invalidation" role="status">
+          @if (row.invalidation) {
+            <strong>Approval withdrawn</strong>
+            <p>{{ row.invalidation }}. The approval for revision {{ row.lastApproved }} no longer applies.</p>
+          } @else if (row.approved) {
+            <strong>Release manager approved revision {{ row.lastApproved }}</strong>
+          } @else {
+            <strong>Revision {{ row.revision ?? 1 }} · {{ status(row) }}</strong>
+          }
+          @if (row.hold) {
+            <p>{{ row.owner }} must resolve the hold before approval.</p>
+          } @else if (!row.approved) {
+            <p>Next in order &nbsp; {{ nextOwners(row).join(' → ') }}</p>
+          }
+        </div>
+        <p class="description">{{ row.impact }}</p>
+        <div class="rollback"><h3>Rollback plan</h3><p>{{ row.rollback }}</p></div>
+        <div class="split checks"><h3 id="gates">Required checks</h3>
+          <span>{{ row.done.length }} of {{ gates(row).length }}</span>
+        </div>
+        <div role="group" aria-labelledby="gates">
+          @for (gate of gates(row); track gate.key) {
+            <label>
+              <input type="checkbox" [checked]="row.done.includes(gate.key)" [disabled]="blocked(row, gate.key)"
+                     (change)="update(row, 'gate', gate.key)">
+              <span>{{ gate.label }}</span><small>{{ gate.owner }}</small>
+            </label>
+          }
+        </div>
+        <p class="hint" id="reason">
+          @switch (status(row)) {
+            @case ('On hold') { Resolve the issue and release the hold before approval. }
+            @case ('In review') { Complete the missing checks. High-risk changes require Risk to sign the latest evidence. }
+            @case ('Ready') { All checks passed. The release manager can approve revision {{ row.revision ?? 1 }}. }
+            @default { Changing a check or placing a hold clears this approval. }
+          }
+        </p>
+        <div class="actions">
+          <button type="button" class="plain" (click)="update(row,'hold')">
+            {{ row.hold ? 'Release hold' : 'Place on hold' }}
+          </button>
+          <button type="button" class="primary" [disabled]="status(row) !== 'Ready'"
+                  aria-describedby="reason" (click)="update(row,'approve')">
+            {{ row.approved ? 'Approved' : row.invalidation ? 'Approve again' : 'Approve change' }}
+          </button>
+        </div>
+      } @else {
+        <h2 id="selection">Nothing to review</h2>
+        <button type="button" class="plain" (click)="chooseFilter('All')">Show all changes</button>
+      }
+    </section>
+  </div>
+  <footer>
+    <span role="status" aria-live="polite">{{ notice() }}</span>
+    <span>Sample data · Changes reset on refresh</span>
+  </footer>
+</main>

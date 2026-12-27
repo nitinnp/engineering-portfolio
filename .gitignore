@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.sqlite*
+/returns-assistant/*.db
+/returns-assistant/*.db-*
+.venv/
+.env*
+node_modules/
+dist/
+.angular/
+.build/
+*.class
+.temp/
+*.log

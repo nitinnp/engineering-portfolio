@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Nitin Puthalath, technical delivery lead and software engineer. Explore AI workflows, APIs, machine learning and full-stack software with inspectable code.">
+  <title>Nitin Puthalath · AI workflows & API engineering</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="projects.js" defer></script>
+  <link rel="stylesheet" href="lab.css">
+  <script src="returns/chat.js" data-replay-only defer></script>
+  <script src="lab.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="wrap">
+    <a class="identity" href="#top"><span class="mark" aria-hidden="true">NP</span>Nitin Puthalath</a>
+    <nav aria-label="Primary"><a href="#demos">Videos</a><a href="#work">Projects</a><a href="#approach">Approach</a>
+    <a href="https://contra.com/nitin_puthalath_nmi4gfe8/about" class="contact">Contact on Contra</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="intro">
+      <div>
+        <p class="overline">Engineering & technical delivery</p>
+        <h1 id="intro">Automate your business workflows <em>with AI.</em></h1>
+        <p class="summary">I connect customer requests to the systems your team already uses. Check a policy, update Salesforce or hand an exception to a person before a mistake reaches the customer.</p>
+        <div class="actions"><a class="primary" href="returns/">Try the returns chatbot</a><a href="#demos">Watch the demos</a><a href="https://github.com/nitinnp/engineering-portfolio">View GitHub</a></div>
+      </div>
+      <div class="reel">
+        <video id="overview" aria-label="Engineering portfolio overview" playsinline controls preload="none"></video>
+        <p>40 seconds · Five workflows with fictional data</p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap credibility"><div><b>Insurance systems</b>Claims, underwriting and broker operations</div>
+      <div><b>Engineering leadership</b>Delivery across US and India teams</div>
+      <div><b>New Jersey · Eastern time</b>Remote collaboration by arrangement</div></div>
+    </section>
+    <section id="demos" class="wrap" aria-labelledby="demos-heading">
+      <p class="overline">13 business workflows</p>
+      <h2 id="demos-heading">See what happens when a workflow breaks</h2>
+      <p class="lead">Run the example below each video. Step back through the decisions, change an input or inspect the tests.</p>
+      <div class="screening">
+        <div class="player">
+          <video controls playsinline preload="none" id="film" aria-labelledby="film-title" aria-describedby="film-caption"></video>
+          <div id="interactive-lab"></div>
+          <div class="film-details">
+            <p id="film-tech" class="stack"></p>
+            <h3 id="film-title"></h3>
+            <p id="film-caption"></p>
+            <div class="case-notes">
+              <strong>Business decision</strong><p id="film-decision"></p>
+              <strong>How it works</strong><p id="film-design"></p>
+              <strong>Measure in a pilot</strong><p id="film-metric"></p>
+            </div>
+            <div class="actions"><button id="inspect-film">View code</button>
+              <a id="film-try" hidden></a><a id="film-link">Open MP4</a><a id="film-permalink">Link to demo</a></div>
+          </div>
+          <a class="ask" href="https://contra.com/nitin_puthalath_nmi4gfe8/about"><strong id="film-question"></strong><span>Discuss your workflow on Contra ↗</span></a>
+        </div>
+        <div id="playlist" role="group" aria-label="Choose a walkthrough"></div>
+      </div>
+      <small class="sr" aria-live="polite" id="film-status"></small>
+    </section>
+    <section class="wrap hero" aria-label="AI reply review">
+      <div><p class="overline">Support operations</p>
+        <h2>One wrong answer can change a customer’s expectations.</h2>
+        <p class="summary">Try three support questions. Check the promise against the policy and decide when a person should step in.</p>
+      </div>
+      <div class="console">
+        <div class="console-top"><span>Interactive demo</span><span>Synthetic data</span></div>
+        <h2>Would you send this reply?</h2>
+        <div id="scenarios" role="group" aria-label="Choose a sample reply">
+          <button data-case="returns" aria-pressed="true">Returns</button>
+          <button data-case="warranty" aria-pressed="false">Warranty</button>
+          <button data-case="shipping" aria-pressed="false">Shipping</button>
+        </div>
+        <div class="trace" aria-live="polite" aria-atomic="true">
+          <div><span>Customer asks</span><p id="question">How long do I have to return an item?</p></div>
+          <div><span>Proposed reply</span><p id="answer">You have 60 days.</p></div>
+          <div><span id="source">Approved source · DOC-2</span><p id="policy">You have 30 days.</p></div>
+          <div class="decision"><strong id="decision">Hold for review</strong><p id="reason">The answer conflicts with the policy.</p></div>
+        </div>
+        <button class="plain" id="open-evaluator">Inspect the Python checks</button>
+      </div>
+    </section>
+    <section id="work" class="wrap">
+      <p class="overline">20 interactive projects</p>
+      <h2>From business rule to running code</h2>
+      <p class="lead">Explore the source code, tests and design decisions behind each demo. All examples use fictional data.</p>
+      <div class="showcase">
+        <div><h3>Recover a booking</h3><p>Simulate a lost confirmation on a phone and retry without booking twice.</p><a href="mobile/">Open mobile demo</a></div>
+        <div><h3>Review AI replies</h3><p>Filter a queue of customer replies and escalate a citation error.</p><a href="react/">Open React demo</a></div>
+        <div><h3>Approve a release</h3><p>Record a risk review, approve the release and change the evidence.</p><a href="angular/">Open Angular demo</a></div>
+      </div>
+      <div id="filters" role="group" aria-label="Filter projects"></div>
+      <p class="sr" id="results" aria-live="polite"></p>
+      <div id="list"></div>
+      <noscript>Enable JavaScript to inspect individual files, or download the full collection below.</noscript>
+      <div class="download"><div><h3>Run the examples locally</h3><p>Source files, sample inputs, architecture notes and verification commands.</p></div>
+      <a class="primary" download href="Nitin-Puthalath-Engineering-Portfolio.zip">Download source ZIP</a></div>
+    </section>
+    <section id="approach"><div class="wrap approach">
+      <div><p class="overline">Working together</p><h2>Start with the failure that costs you time.</h2>
+      <p>My background includes a mobile broker banking interface and React Native work at AIG. I have 3+ years of commercial experience with React Native and TypeScript. I work with both the people running the process and the engineers who will maintain it.</p>
+      <a class="primary" href="https://contra.com/nitin_puthalath_nmi4gfe8/about">Discuss a project on Contra</a></div>
+      <div class="how">
+        <h3>Salesforce pilot plan</h3><p><a href="https://github.com/nitinnp/engineering-portfolio/blob/main/DELIVERY.md">Review a sample delivery plan</a> with role assignments, acceptance criteria and a rollback decision.</p>
+        <h3>Map one real workflow</h3><p>Identify the systems involved, the decision owner, and one measurable outcome. Agree on what should happen when the input is incomplete.</p>
+        <h3>Build a small working version</h3><p>Use redacted examples and test both success and failure. Review the behavior with a user before expanding the scope.</p>
+        <h3>Make the handoff repeatable</h3><p>Deliver the code, test cases and operating notes. Define alerts, rollback criteria and who owns the next release.</p>
+      </div>
+    </div></section>
+  </main>
+  <footer class="wrap"><b>Nitin Puthalath</b><a href="#top">Back to top</a></footer>
+  <dialog id="reader" aria-labelledby="case-title">
+    <div class="titlebar"><strong id="case-title"></strong><button id="close">Close</button></div>
+    <div class="overview"><p id="business-note"></p><p id="note"></p><p id="limit"></p><p id="pilot-note"></p><div id="illustration"></div></div>
+    <div id="case-lab"></div>
+    <div class="source-links"><label for="files">View a source file</label>
+      <button id="show-test" type="button">Inspect a test</button>
+      <a id="source-link">View on GitHub ↗</a>
+    </div>
+    <select id="files"></select>
+    <pre tabindex="0" aria-label="Source code"><code id="code"></code></pre>
+  </dialog>
+</body>
+</html>

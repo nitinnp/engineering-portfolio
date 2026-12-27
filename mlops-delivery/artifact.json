@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "recipe": "ticket-logit-v1",
+  "input_sha256": "b6ac3793cde9cf7fd98ac85b2af8b13d8767b32bd34b0050fee5fea6ad389f10",
+  "features": [
+    "wait_minutes",
+    "reopen_count",
+    "affected_services"
+  ],
+  "training_rows": 360,
+  "holdout_rows": 120,
+  "last_sequence": 480,
+  "policy": {
+    "training": {
+      "last_training_sequence": 360,
+      "epochs": 600,
+      "learning_rate": 0.2,
+      "l2": 0.01,
+      "classification_threshold": 0.5,
+      "baseline_wait_minutes": 120
+    },
+    "promotion": {
+      "min_holdout": 100,
+      "min_per_class": 20,
+      "min_recall": 0.65,
+      "min_accuracy_gain": 0.03,
+      "min_brier_reduction": 0.02
+    },
+    "monitoring": {
+      "min_batch": 100,
+      "max_feature_shift_sd": 0.5,
+      "max_score_shift": 0.1,
+      "max_flag_rate_shift": 0.12
+    }
+  },
+  "models": {
+    "baseline": {
+      "kind": "wait_rule",
+      "cutoff": 120
+    },
+    "candidate": {
+      "kind": "logistic",
+      "reference": {
+        "means": [
+          89.8861111111111,
+          0.9833333333333333,
+          2.022222222222222
+        ],
+        "scales": [
+          50.82629269699874,
+          1.0644508234557177,
+          1.0721502566522596
+        ]
+      },
+      "intercept": -0.40559048247635127,
+      "weights": [
+        0.9450254033749158,
+        1.4839587085562878,
+        0.4784129162567989
+      ]
+    }
+  },
+  "holdout_metrics": {
+    "baseline": {
+      "accuracy": 0.65,
+      "recall": 0.4897959183673469,
+      "brier": 0.23568750000000002,
+      "tp": 24,
+      "tn": 54,
+      "fp": 17,
+      "fn": 25
+    },
+    "candidate": {
+      "accuracy": 0.825,
+      "recall": 0.7959183673469388,
+      "brier": 0.14329352383876112,
+      "tp": 39,
+      "tn": 60,
+      "fp": 11,
+      "fn": 10
+    }
+  },
+  "checks": {
+    "sample_size": true,
+    "both_classes_supported": true,
+    "recall_floor": true,
+    "accuracy_gain": true,
+    "brier_reduction": true
+  },
+  "selected": "candidate",
+  "training_scores": {
+    "mean_score": 0.427779,
+    "flag_rate": 0.408333
+  }
+}

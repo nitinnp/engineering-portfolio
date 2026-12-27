@@ -1,0 +1,40 @@
+{
+  "input_sha256": "b6ac3793cde9cf7fd98ac85b2af8b13d8767b32bd34b0050fee5fea6ad389f10",
+  "selected": "candidate",
+  "sequence_range": [
+    481,
+    660
+  ],
+  "size": 180,
+  "limits": {
+    "min_batch": 100,
+    "max_feature_shift_sd": 0.5,
+    "max_score_shift": 0.1,
+    "max_flag_rate_shift": 0.12
+  },
+  "staffing": {
+    "capacity": 120,
+    "flagged": 80,
+    "scheduled": 80,
+    "overflow": 0,
+    "spare_slots": 40
+  },
+  "training": {
+    "mean_score": 0.427779,
+    "flag_rate": 0.408333
+  },
+  "batch": {
+    "mean_score": 0.464621,
+    "flag_rate": 0.444444
+  },
+  "changes": {
+    "wait_minutes_sd": -0.061375,
+    "reopen_count_sd": 0.198329,
+    "affected_services_sd": 0.010363,
+    "mean_score": 0.036842,
+    "flag_rate": 0.036111
+  },
+  "alerts": [],
+  "status": "stable",
+  "next_step": "Continue collecting outcomes for the next labeled evaluation."
+}

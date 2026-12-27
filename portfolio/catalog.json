@@ -1,0 +1,409 @@
+[
+  {
+    "folder": "returns-assistant",
+    "entry": "workflow.py",
+    "category": [
+      "AI workflows",
+      "APIs"
+    ],
+    "title": "A return request that becomes one case",
+    "tools": "Python · SQLite · Ollama · JavaScript",
+    "result": "Verify a retail order, ask the customer to confirm, then create one return case. Route a late request to a person.",
+    "design": "The optional local LLM classifies intent. Python owns the order lookup, policy window and confirmation. A unique key in SQLite protects the case on retry. The browser replay uses a separate in-memory simulation.",
+    "limit": "The browser runs a scripted demo with fictional orders. The local Python service can connect to Ollama. No payments or refunds are made.",
+    "film": {
+      "order": 1,
+      "title": "From a customer question to one return case",
+      "tech": "Python · SQLite · Local LLM option",
+      "caption": "A return at day 12 gets a receipt after confirmation. A day-45 exception goes to review.",
+      "seconds": 20.5,
+      "question": "Which returns need a human decision?"
+    }
+  },
+  {
+    "folder": "lead-intake-pilot",
+    "entry": "pilot.py",
+    "category": [
+      "APIs",
+      "AI workflows",
+      "Salesforce & data"
+    ],
+    "title": "From a web inquiry to Salesforce",
+    "tools": "Python · SQLite · CRM integration",
+    "result": "Accept one lead, review a routing suggestion and recover after a lost Salesforce response.",
+    "design": "The pilot connects intake and duplicate detection to a reviewer decision and a simulated Salesforce write. A stable external ID protects the final record on retry.",
+    "limit": "The routing suggestion and CRM responses are simulated. The delivery plan describes how to test the process in a sandbox.",
+    "film": {
+      "order": 2,
+      "title": "Two submissions, one Salesforce lead",
+      "tech": "Salesforce · Python",
+      "caption": "One review and two writes leave a single simulated lead.",
+      "seconds": 20.5,
+      "question": "Which form creates duplicate leads?"
+    }
+  },
+  {
+    "folder": "mobile-booking",
+    "entry": "App.tsx",
+    "category": [
+      "Mobile",
+      "APIs"
+    ],
+    "title": "Recover a booking after a dropped response",
+    "tools": "React Native · Expo · TypeScript",
+    "result": "A status lookup returns the original visit without a second booking write.",
+    "design": "A state reducer keeps the original slot locked during an uncertain response. The simulated server rejects reuse of an ID with a changed payload.",
+    "limit": "The interactive preview uses React Native Web with fictional appointments. The native bundles are intended for development.",
+    "film": {
+      "order": 3,
+      "title": "Find a visit after a lost confirmation",
+      "tech": "React Native · TypeScript",
+      "caption": "A status lookup returns the original visit without a second booking write.",
+      "seconds": 20.5,
+      "question": "What happens if a customer taps twice?"
+    }
+  },
+  {
+    "folder": "spring-commissions",
+    "entry": "src/main/java/demo/commissions/CommissionController.java",
+    "category": [
+      "APIs",
+      "Salesforce & data"
+    ],
+    "title": "When a balanced statement is wrong",
+    "tools": "Java · Spring Boot · OpenAPI",
+    "result": "A $1 underpayment and a $1 overpayment offset each other. The API identifies both exceptions in a balanced statement.",
+    "design": "A typed REST controller validates line items before a separate calculation service compares expected and reported commissions. Inspect the MockMvc tests for validation behavior and the generated API contract.",
+    "limit": "This read-only example calculates amounts in cents. It makes no payments.",
+    "film": {
+      "order": 5,
+      "title": "Two errors hidden in a balanced statement",
+      "tech": "Spring Boot · Java",
+      "caption": "Find offsetting $1 errors in a broker’s $100 commission statement.",
+      "seconds": 20.5,
+      "question": "Do individual payments match the statement?"
+    }
+  },
+  {
+    "folder": "databricks-commissions",
+    "entry": "broker_commissions.py",
+    "category": [
+      "ML & MLOps",
+      "Salesforce & data"
+    ],
+    "title": "Turn a settlement file into broker totals",
+    "tools": "Databricks · PySpark · Delta Lake",
+    "result": "Ten sample records become three payable movements and seven exceptions. The two broker totals reconcile to $110.01.",
+    "design": "The source notebook preserves incoming records, identifies exact retries and quarantines conflicting values. It checks the totals before writing the final batch to Delta tables.",
+    "limit": "The Spark tests run in local mode. Managed table writes require a Databricks development workspace.",
+    "film": {
+      "order": 6,
+      "title": "From ten rows to a $110.01 settlement",
+      "tech": "Databricks · PySpark",
+      "caption": "Keep three movements, explain seven exceptions and trace the net amount by broker.",
+      "seconds": 20.5,
+      "question": "Which broker file needs a second look?"
+    }
+  },
+  {
+    "entry": "policy.py",
+    "category": [
+      "AI workflows",
+      "Salesforce & data"
+    ],
+    "title": "A human checkpoint for suggested replies",
+    "tools": "LangGraph · LangChain · Python",
+    "result": "Compare the five-year draft with KB-22. Hold the one-year correction until a reviewer approves it.",
+    "design": "Compare the generated answer with the approved excerpt. A reviewer stages the correction only after a fresh policy check. Queue changes use a separate review.",
+    "limit": "A test model and in-memory checkpoints keep the example offline. The graph keeps the review decision separate from the proposed route.",
+    "visual": null,
+    "folder": "ai-orchestration",
+    "film": {
+      "order": 4,
+      "title": "Would you promise five years?",
+      "tech": "LangChain · LangGraph",
+      "caption": "Compare the five-year draft with KB-22. Hold the one-year correction until a reviewer approves it.",
+      "seconds": 20.5,
+      "question": "Which AI suggestions need your approval?"
+    }
+  },
+  {
+    "entry": "train.py",
+    "category": [
+      "ML & MLOps"
+    ],
+    "title": "Predict support escalations",
+    "tools": "Machine learning · Python",
+    "result": "On 120 synthetic tickets the trained model missed 10 escalations. A wait-time rule missed 25.",
+    "design": "Logistic regression uses waiting time, reopened tickets and affected services. The evaluation uses a later sample and checks accuracy, recall and probability error before selecting a model. The shift planner compares flagged cases with available staff capacity.",
+    "limit": "These are reproducible fixture results. Real deployment would need representative labels, monitoring and a fresh evaluation set.",
+    "visual": null,
+    "folder": "mlops-delivery",
+    "film": {
+      "order": 7,
+      "title": "Can the shift handle 139 reviews?",
+      "tech": "Machine learning · MLOps",
+      "caption": "See why 19 tickets need another shift and why staffing alone cannot clear the drift alert.",
+      "seconds": 20.5,
+      "question": "How many tickets can your team review?"
+    }
+  },
+  {
+    "entry": "src/ClaimsApi.java",
+    "category": [
+      "APIs"
+    ],
+    "title": "Retry-safe claims intake",
+    "tools": "Java 17 · REST · JSON",
+    "result": "Keep a lost response from creating two claims. Reject a conflicting retry against the same reference.",
+    "design": "A synchronized domain service owns intake and status transitions. The HTTP adapter validates requests and translates failures into responses. A fixed clock makes date checks repeatable.",
+    "limit": "State is local to one process. Real deployment needs durable storage, authentication and tenant isolation.",
+    "visual": null,
+    "folder": "java-claims-api"
+  },
+  {
+    "entry": "adapter.py",
+    "category": [
+      "Salesforce & data",
+      "APIs"
+    ],
+    "title": "From web form to Salesforce",
+    "tools": "Salesforce REST · Python",
+    "result": "Two submissions with one intake ID leave a single Lead in the simulated org.",
+    "design": "The adapter sends only approved fields to a stable external ID resource. It distinguishes a create, an update and an ambiguous match.",
+    "limit": "The tests use a fake transport. A real sandbox must provide the matching unique field, permissions and credentials.",
+    "visual": null,
+    "folder": "salesforce-integration"
+  },
+  {
+    "folder": "lead-intake-pilot/n8n",
+    "entry": "workflow.json",
+    "category": [
+      "Salesforce & data",
+      "APIs"
+    ],
+    "title": "Sort web inquiries with n8n",
+    "tools": "n8n · Workflow automation",
+    "result": "Split five submissions into two review items and three exceptions. A conflicting ID also flags the original review card.",
+    "design": "A manual trigger starts the example. The first valid inquiry is retained for review. A repeat, a conflict and an invalid entry go to a separate queue.",
+    "limit": "The code and branch connections are tested offline. The workflow is inactive and makes no external calls."
+  },
+  {
+    "entry": "app.js",
+    "category": [
+      "AI workflows",
+      "React & Angular"
+    ],
+    "title": "A review queue for support leads",
+    "tools": "React · JavaScript",
+    "result": "Assign a reply to Policy or Knowledge base. A handoff reopens the decision and keeps the original evaluation intact.",
+    "design": "The view derives visible records from the selected issue and status. A reviewer can flag a reply without changing the baseline evidence.",
+    "limit": "Review decisions and assignments last for this session.",
+    "visual": null,
+    "folder": "react-operations"
+  },
+  {
+    "entry": "access.mjs",
+    "category": [
+      "APIs",
+      "Web3 & crypto"
+    ],
+    "title": "Revocable document access",
+    "tools": "Node.js · EVM event simulation",
+    "result": "Block hidden, expired or revoked files even when a viewer still has a document link.",
+    "design": "The server combines local visibility with a simulated grant history. A pending revocation suspends access. Unavailable records return the same response.",
+    "limit": "This uses invented events and test identities. No real wallet, chain or IPFS client is connected. A known public content address cannot be recalled by an API.",
+    "visual": null,
+    "folder": "blockchain-access"
+  },
+  {
+    "folder": "crypto-ledger",
+    "entry": "ledger.mjs",
+    "category": [
+      "Web3 & crypto"
+    ],
+    "title": "Reconcile token transfers",
+    "tools": "ERC-20 · JavaScript · BigInt",
+    "result": "Reconcile eight sample events into three entries. Inspect the removed debit and the replacement that changes the close.",
+    "design": "The ledger accounts for self-transfers, replaced logs and repeated deliveries. It uses integer arithmetic throughout and formats decimals only for display.",
+    "limit": "The input is a synthetic snapshot of decoded logs. There is no wallet connection or live transaction."
+  },
+  {
+    "folder": "evm-grants",
+    "entry": "contracts/GrantRegistry.sol",
+    "category": [
+      "Web3 & crypto"
+    ],
+    "title": "Expiring permissions on a blockchain",
+    "tools": "Solidity · Ethers · Local EVM",
+    "result": "Grant access to one viewer, revoke it and test the exact expiry boundary.",
+    "design": "An issuer controls document grants. Events make permission changes observable. The tests compile the contract and deploy it to a temporary in-memory chain. The document viewer also checks the deadline on the server clock before each read.",
+    "limit": "Use only public resource identifiers. The contract stores no documents and handles no payments.",
+    "film": {
+      "order": 9,
+      "title": "The second a contractor loses access",
+      "tech": "Solidity · Local EVM",
+      "caption": "Watch a document viewer recheck the grant and lock the brief exactly at expiry.",
+      "seconds": 20.5,
+      "question": "Which documents need a time limit?"
+    }
+  },
+  {
+    "entry": "retrieval.py",
+    "category": [
+      "AI workflows"
+    ],
+    "title": "Answers grounded in a source",
+    "tools": "LangChain · Python",
+    "result": "Check an answer and citation against a retrieved article. Escalate an ambiguous question before generating a reply.",
+    "design": "A small keyword index narrows the candidate articles. A LangChain prompt and JSON parser produce a structured draft for comparison with an approved excerpt.",
+    "limit": "The model is a deterministic test double. Exact matching rejects paraphrases. Inspect test_frameworks.py for success and failure scenarios.",
+    "visual": null,
+    "folder": "ai-orchestration"
+  },
+  {
+    "entry": "monitor.py",
+    "category": [
+      "ML & MLOps"
+    ],
+    "title": "Know when to pause a release",
+    "tools": "MLOps · Drift monitoring",
+    "result": "A shifted sample raises four alerts as the share of cases flagged rises from 44.4% to 77.2% across batches.",
+    "design": "The monitor reuses the selected model artifact. It compares feature shifts, prediction scores and review volume with the reference distribution.",
+    "limit": "Drift warrants investigation. Confirm actual outcomes and pipeline health before rolling back.",
+    "visual": null,
+    "folder": "mlops-delivery"
+  },
+  {
+    "entry": "src/main.ts",
+    "category": [
+      "React & Angular"
+    ],
+    "title": "Release approvals that expire",
+    "tools": "Angular · TypeScript",
+    "result": "A high-risk release needs extra evidence. Editing that evidence withdraws the previous approval.",
+    "design": "A change to regression evidence withdraws both approvals. Quality must repeat the checks before Risk and the release manager can sign again.",
+    "limit": "The test suite covers approval, hold and evidence changes. The example stores state in memory.",
+    "visual": null,
+    "folder": "angular-release-planner",
+    "film": {
+      "order": 8,
+      "title": "When a release needs a fresh approval",
+      "tech": "Angular · TypeScript",
+      "caption": "Check a high-risk release, approve it, then change the evidence and revisit the decision.",
+      "seconds": 20.5,
+      "question": "Which changes need a second reviewer?"
+    }
+  },
+  {
+    "entry": "attribute.sql",
+    "category": [
+      "Salesforce & data"
+    ],
+    "title": "Where did the revenue come from?",
+    "tools": "SQLite · Python · UTM",
+    "result": "Trace exactly which order moved $220 of campaign credit while the total after refunds stayed at $645.",
+    "design": "A query ranks eligible touches for each order. It keeps unassigned purchases visible and separates unknown spend from a campaign with no revenue.",
+    "limit": "Attribution describes credit under a rule. It cannot prove a campaign caused a purchase.",
+    "visual": null,
+    "folder": "marketing-attribution"
+  },
+  {
+    "entry": "test_adapter.py",
+    "category": [
+      "Salesforce & data",
+      "APIs"
+    ],
+    "title": "A Salesforce sync that can recover",
+    "tools": "SOQL · SQLite · REST",
+    "result": "Simulate a failed second page. Roll back the first page and retry without losing the cursor.",
+    "design": "The adapter reads a bounded time window. The case upserts and the next checkpoint commit together. Query locators must match the expected relative path.",
+    "limit": "The transport is simulated. A production sync needs late-arrival handling, deletions and coordination across writers.",
+    "visual": null,
+    "folder": "salesforce-integration"
+  },
+  {
+    "entry": "ledger.py",
+    "category": [
+      "APIs"
+    ],
+    "title": "One posting per payment",
+    "tools": "Python · SQLite",
+    "result": "Five webhook deliveries produce three payments worth $265. Replaying the file leaves the saved total unchanged.",
+    "design": "Track the notification ID separately from the underlying payment ID. A malformed row rolls back the batch and a conflicting amount is flagged.",
+    "limit": "The sample assumes one merchant and one final capture per payment.",
+    "visual": "visuals/01-webhooks.png",
+    "folder": "webhook-retries",
+    "film": {
+      "order": 13,
+      "title": "Five notifications, three payments",
+      "tech": "APIs · SQLite",
+      "caption": "Replay a batch of payment events. The sample ledger stays at $265.",
+      "seconds": 20.5,
+      "question": "Can a retry change your balance?"
+    }
+  },
+  {
+    "entry": "evaluate.py",
+    "category": [
+      "AI workflows"
+    ],
+    "title": "When 13 out of 15 hides a failure",
+    "tools": "Python · AI evaluation",
+    "result": "Only three of five replies pass every check. The report identifies a wrong return window and a missing source.",
+    "design": "Compare the answer, citation and escalation decision independently. The interactive example above illustrates three of the five supplied records.",
+    "limit": "Exact checks cover structured values. They cannot judge the meaning of free-form text.",
+    "visual": "visuals/03-answer-quality.png",
+    "folder": "answer-quality",
+    "film": {
+      "order": 10,
+      "title": "The wrong answer with the right citation",
+      "tech": "AI evaluation · Python",
+      "caption": "Check why 13 passing checks out of 15 leave two replies that need attention.",
+      "seconds": 20.5,
+      "question": "Which policy does your bot get wrong?"
+    }
+  },
+  {
+    "entry": "route.py",
+    "category": [
+      "Salesforce & data"
+    ],
+    "title": "Preview a territory change",
+    "tools": "Salesforce-style rules · Python",
+    "result": "Four of five sample leads route to a team. The fifth needs a location before assignment.",
+    "design": "Ordered rules record which team won and which rules also matched. Missing information takes priority over assignment.",
+    "limit": "An offline routing simulation. It never writes to a live CRM.",
+    "visual": "visuals/04-lead-routing.png",
+    "folder": "lead-routing",
+    "film": {
+      "order": 11,
+      "title": "Which team gets the lead?",
+      "tech": "CRM automation · Python",
+      "caption": "Reorder competing territory rules and inspect the effect on the assigned queue.",
+      "seconds": 20.5,
+      "question": "Which leads end up in the wrong queue?"
+    }
+  },
+  {
+    "entry": "reconcile.py",
+    "category": [
+      "Salesforce & data"
+    ],
+    "title": "Find the receipt that does not match",
+    "tools": "Python · CSV · Decimal",
+    "result": "Separate $30 in credit from $1,410 due. Draft a payment inquiry for the largest unpaid item.",
+    "design": "Sum split receipts by invoice and preserve unmatched payments separately. Decimal rounding is explicit at ingestion.",
+    "limit": "The example uses one currency and allocates each receipt to a single invoice.",
+    "visual": "visuals/02-reconciliation.png",
+    "folder": "invoice-reconciliation",
+    "film": {
+      "order": 12,
+      "title": "Which invoice gets a follow-up?",
+      "tech": "Reconciliation · Python",
+      "caption": "Separate $30 in credit from $1,410 due. Draft a payment inquiry for the largest unpaid item.",
+      "seconds": 20.5,
+      "question": "Which invoices need a follow-up?"
+    }
+  }
+]

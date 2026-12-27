@@ -1,0 +1,7 @@
+[
+  {"event_id": "evt-71", "payment_id": "pay-04", "cents": 12500},
+  {"event_id": "evt-71", "payment_id": "pay-04", "cents": 12500},
+  {"event_id": "evt-72", "payment_id": "pay-05", "cents": 8400},
+  {"event_id": "evt-73", "payment_id": "pay-04", "cents": 12500},
+  {"event_id": "evt-74", "payment_id": "pay-06", "cents": 5600}
+]

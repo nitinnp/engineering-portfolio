@@ -1,0 +1,62 @@
+{
+  "chainId": 31337,
+  "token": "0xcccccccccccccccccccccccccccccccccccccccc",
+  "wallet": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decimals": 18,
+  "start": 101,
+  "end": 105,
+  "deliveries": 8,
+  "opening": "10.000000000000000000",
+  "incoming": "5.000000000000000001",
+  "outgoing": "1.250000000000000000",
+  "self": "0.500000000000000000",
+  "net": "3.750000000000000001",
+  "calculatedClosing": "13.750000000000000001",
+  "observedClosing": "13.750000000000000001",
+  "difference": "0.000000000000000000",
+  "matched": true,
+  "differenceUnits": "0",
+  "decision": "Reconciled",
+  "ignored": {
+    "repeated": 1,
+    "removed": 1,
+    "failed": 1,
+    "unrelated": 1
+  },
+  "orphaned": [
+    {
+      "block": 103,
+      "logIndex": 0,
+      "transactionHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+      "discardedHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+      "activeHash": "0x00000000000000000000000000000000000000000000000000000000000003e7",
+      "amount": "2.000000000000000000"
+    }
+  ],
+  "activity": [
+    {
+      "block": 101,
+      "logIndex": 0,
+      "transactionHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+      "direction": "incoming",
+      "amount": "5.000000000000000001",
+      "balance": "15.000000000000000001"
+    },
+    {
+      "block": 102,
+      "logIndex": 0,
+      "transactionHash": "0x00000000000000000000000000000000000000000000000000000000000000ca",
+      "direction": "self",
+      "amount": "0.500000000000000000",
+      "balance": "15.000000000000000001"
+    },
+    {
+      "block": 103,
+      "logIndex": 0,
+      "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000000378",
+      "direction": "outgoing",
+      "amount": "1.250000000000000000",
+      "balance": "13.750000000000000001"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "name": "Website inquiry triage | offline pilot",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cff9f33d-c25f-41db-81a5-8919dec3ce37",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "846c4a07-b37f-4353-8fb4-ae553bf20ad6",
+      "name": "Five sample submissions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const form = {\n  source_id: 'WEB-42',\n  company: 'Sample Works',\n  last_name: 'Example',\n  inquiry: 'Could we schedule a demo?'\n};\nconst submissions = [\n  form,\n  { ...form, source_id: 'web-42', company: ' Sample Works ' },\n  { ...form, source_id: 'WEB-43', company: 'Paper Studio', inquiry: 'Is this the support desk?' },\n  { ...form, inquiry: 'Different message under an existing ID' },\n  { ...form, source_id: 'WEB-44', last_name: '' }\n];\nreturn submissions.map(json => ({ json, pairedItem: { item: 0 } }));"
+      }
+    },
+    {
+      "id": "3943d6f1-30f2-4f46-b124-61758730ba66",
+      "name": "Validate and deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Keep the first valid payload for each stable form ID within this execution.\nconst seen = new Map();\nconst limits = { source_id: 64, company: 100, last_name: 80, inquiry: 500 };\nconst fields = Object.keys(limits);\nreturn $input.all().map(({ json }, item) => {\n  const result = data => ({ json: data, pairedItem: { item } });\n  const valid = json && typeof json === 'object' && !Array.isArray(json) &&\n    Object.keys(json).length === fields.length &&\n    fields.every(key => Object.prototype.hasOwnProperty.call(json, key) &&\n      typeof json[key] === 'string' && !/[\\u0000-\\u001f\\u007f-\\u009f]/.test(json[key]) &&\n      json[key].trim().length > 0 && [...json[key].trim()].length <= limits[key]);\n  if (!valid || !/^[A-Za-z0-9_-]+$/.test(json.source_id.trim())) {\n    return result({ route: 'invalid', reason: 'Check required fields and format' });\n  }\n\n  const lead = Object.fromEntries(fields.map(key => [key, json[key].trim()]));\n  lead.source_id = lead.source_id.toUpperCase();\n  const previous = seen.get(lead.source_id);\n  if (previous) {\n    const identical = fields.every(key => lead[key] === previous[key]);\n    if (identical) {\n      previous.replay_count++;\n    } else {\n      // The first item is still in this batch. Flag it before the IF node runs.\n      previous.review_action = 'resolve_conflict';\n      previous.hint = 'Compare conflicting submissions before sales follow-up';\n      previous.conflict_count++;\n    }\n    return result({\n      source_id: lead.source_id,\n      route: identical ? 'duplicate' : 'conflict',\n      reason: identical ? 'Repeated submission' : 'Same ID with different content'\n    });\n  }\n  // Keyword hints help the reviewer. No input can authorize a CRM write.\n  const hint = /\\b(demo|pricing|quote)\\b/i.test(lead.inquiry)\n    ? 'Check the requested sales follow-up'\n    : 'Clarify the purpose of this inquiry';\n  const review = {\n    ...lead, route: 'needs_review', hint, review_action: 'inspect',\n    replay_count: 0, conflict_count: 0\n  };\n  seen.set(lead.source_id, review);\n  return result(review);\n});"
+      }
+    },
+    {
+      "id": "b3464b3e-f62e-49e8-9641-b012d948d4ce",
+      "name": "Needs human review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "50139db3-2211-460b-8009-f2784867a876",
+              "leftValue": "={{ $json.route }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "563b2da6-f86f-4a15-b4d6-09a34aef008c",
+      "name": "Inspect review queue",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        980,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "26eb2ed0-cd2f-4776-b8b1-3a66313721d2",
+      "name": "Inspect exceptions",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        980,
+        220
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Five sample submissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Five sample submissions": {
+      "main": [
+        [
+          {
+            "node": "Validate and deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and deduplicate": {
+      "main": [
+        [
+          {
+            "node": "Needs human review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs human review?": {
+      "main": [
+        [
+          {
+            "node": "Inspect review queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Inspect exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

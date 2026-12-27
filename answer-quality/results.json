@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "checks_passed": 13,
+    "checks_run": 15,
+    "passed_by_field": {
+      "answer": 4,
+      "source": 4,
+      "escalated": 5
+    },
+    "responses_passing_all_checks": 3,
+    "responses_reviewed": 5
+  },
+  "results": [
+    {
+      "topic": "Shipping",
+      "passed": 3,
+      "differences": {}
+    },
+    {
+      "topic": "Returns",
+      "passed": 2,
+      "differences": {
+        "answer": {
+          "expected": "30 days",
+          "actual": "60 days"
+        }
+      }
+    },
+    {
+      "topic": "Warranty",
+      "passed": 2,
+      "differences": {
+        "source": {
+          "expected": "DOC-3",
+          "actual": ""
+        }
+      }
+    },
+    {
+      "topic": "Cancellation",
+      "passed": 3,
+      "differences": {}
+    },
+    {
+      "topic": "Replacement",
+      "passed": 3,
+      "differences": {}
+    }
+  ]
+}

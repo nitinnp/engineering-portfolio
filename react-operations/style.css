@@ -1,0 +1,94 @@
+:root {
+  font: 16px/1.48 system-ui, sans-serif;
+  color: #102f40;
+  background: #f1f6f6;
+  --rule: 1px solid #d6e3e5;
+  --green: #00695c;
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+.wrap { width: min(1160px, 92%); margin: auto }
+header { background: #0b2133; color: white; padding: 26px 0 28px }
+.split, .list button { display: flex; align-items: center; justify-content: space-between }
+code { font: 600 13px ui-monospace, monospace; letter-spacing: .05em; color: var(--green) }
+header code { color: #7fedd5; letter-spacing: .13em }
+header span, header p { color: #c7dce6 }
+header span, footer, .filters { font-size: 14px }
+h1 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.035em; margin-top: 12px }
+.metrics { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 24px }
+.metrics div + div { border-left: 1px solid #355164; padding-left: 24px }
+.metrics strong { display: block; font-size: 30px; line-height: 1.23; font-variant-numeric: tabular-nums }
+.metrics div:first-child strong { color: #7fedd5 }
+.filters, .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap }
+.filters { margin: 22px 0 }
+.filters span { color: var(--green); font-weight: 600 }
+.filters button { margin-left: auto }
+label { font-weight: 600 }
+button, select { font: inherit; border: 1px solid #b9ced2; padding: 9px 16px; background: white; color: inherit; border-radius: 8px; cursor: pointer }
+select { margin-left: 10px; min-width: 130px }
+button:focus-visible, select:focus-visible { outline: 3px solid #2983ba; outline-offset: 2px }
+button:disabled { opacity: .55; cursor: default }
+button:enabled:hover { border-color: var(--green); box-shadow: 0 2px 6px #0525351a }
+.workspace { display: grid; grid-template-columns: minmax(295px, 35%) 1fr; gap: 22px }
+article, .list { background: white; border: var(--rule); border-radius: 14px; box-shadow: 0 4px 8px #08212c05 }
+.listhead { padding: 20px 22px }
+.list button {
+  width: 100%; text-align: left; padding: 15px 21px; border-radius: 0;
+  border: none; border-top: var(--rule); border-left: 4px solid transparent;
+}
+.list button:last-child { border-radius: 0 0 14px 14px }
+.list button:hover { background: #f6fafb }
+.list button[aria-pressed=true] { background: #e5f7f2; border-left-color: #008472 }
+.list small { display: block; color: #526d78; margin-top: 2px }
+.issue, .pass, .status { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 5px }
+.issue, .fail, .Escalated { background: #fff0dc; color: #8e4206; font-weight: 700 }
+.pass, .Reviewed { background: #e4f8f1; color: var(--green) }
+.Pending { background: #edf1f7; color: #485975 }
+article { min-width: 0; padding: 27px 30px }
+h2 { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.23; letter-spacing: -.025em; margin: 20px 0 }
+table { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: left }
+th, td { border-bottom: var(--rule); padding: 10px 12px; font-weight: 500 }
+thead th { color: #4f6771; background: #f4f8f9; font-size: 14px }
+.note { font-size: 15px; margin: 20px 0; border-left: 3px solid #228c7a; padding-left: 14px }
+.actions button { font-size: 15px; font-weight: 600 }
+.actions button:first-child { background: var(--green); color: white; border-color: var(--green) }
+footer { color: #516c77; padding: 20px 0 }
+@media (max-width: 790px) {
+  .workspace { grid-template-columns: 1fr }
+  .list { display: flex; overflow-x: auto; border-radius: 10px }
+  .listhead { display: none }
+  .list button { min-width: 154px; padding: 10px; gap: 5px; flex-direction: column; align-items: flex-start }
+  .metrics div + div { padding-left: 10px }
+  .metrics strong { font-size: 23px }
+  header span, header code { font-size: 12px }
+  article { padding: 20px }
+  .filters span { order: 4 }
+}
+@media (max-width: 540px) {
+  .metrics { grid-template-columns: 1.5fr repeat(4,1fr) }
+  .metrics strong { font-size: 19px }
+  .metrics span { font-size: 11px; display: block; line-height: 1.3; overflow-wrap: anywhere }
+  .metrics div + div { padding-left: 5px }
+  .filters { gap: 8px; margin: 12px 0 }
+  label { flex: 1 }
+  select { display: block; margin: 3px 0 0; min-width: 0; width: 100% }
+  header code { font-size: 10px; letter-spacing: .05em }
+  .filters button { margin-top: 23px; padding: 9px }
+  .workspace { gap: 12px }
+  th, td { font-size: 14px; padding: 10px 3px }
+  .actions { gap: 8px }
+  .actions button { padding: 10px 8px; font-size: 14px }
+}
+.workload,.handoff{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.workload{font-size:.9rem;margin-top:18px;color:#33545d}
+.workload strong{font-variant-numeric:tabular-nums;color:var(--green)}
+.handoff{margin:0 0 18px;padding:13px 16px;border-radius:10px;background:#f2f7f6;font-size:.9rem}
+.handoff small{color:#45616b;font-size:.85rem}
+.handoff select{max-width:100%}
+@media(max-width:660px){
+  .filters label{min-width:110px}
+  .workload{gap:6px 14px}
+  .workload b{width:100%}
+  .handoff label{flex-basis:100%}
+  .handoff select{display:block;margin:4px 0 0;width:100%}
+}

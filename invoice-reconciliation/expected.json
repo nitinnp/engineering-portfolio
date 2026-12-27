@@ -1,0 +1,48 @@
+{
+  "currency": "USD",
+  "invoices": [
+    {
+      "invoice_id": "INV-101",
+      "billed": "480.00",
+      "received": "480.00",
+      "balance": "0.00",
+      "finding": "Matched"
+    },
+    {
+      "invoice_id": "INV-102",
+      "billed": "900.00",
+      "received": "740.00",
+      "balance": "160.00",
+      "finding": "Short payment"
+    },
+    {
+      "invoice_id": "INV-103",
+      "billed": "250.00",
+      "received": "250.00",
+      "balance": "0.00",
+      "finding": "Matched"
+    },
+    {
+      "invoice_id": "INV-104",
+      "billed": "1250.00",
+      "received": "0.00",
+      "balance": "1250.00",
+      "finding": "Missing payment"
+    },
+    {
+      "invoice_id": "INV-105",
+      "billed": "320.00",
+      "received": "350.00",
+      "balance": "-30.00",
+      "finding": "Overpaid"
+    }
+  ],
+  "follow_up_order": [
+    "INV-104",
+    "INV-102"
+  ],
+  "outstanding": "1410.00",
+  "overpayments": "30.00",
+  "invoices_to_review": 3,
+  "unapplied_receipts": []
+}

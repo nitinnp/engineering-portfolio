@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Returns assistant · Workflow demo</title>
+  <link rel="stylesheet" href="chat.css">
+  <script defer src="chat.js"></script>
+</head>
+<body>
+<header><a href="https://nitinnp.github.io/engineering-portfolio/#demo-returns-assistant">← Portfolio</a><span id="mode">Sample data</span><a href="https://github.com/nitinnp/engineering-portfolio/tree/main/returns-assistant">View source ↗</a></header>
+<main>
+  <p class="eyebrow">Support operations &nbsp; / &nbsp; Returns</p>
+  <h1>From a message <em>to a case.</em></h1>
+  <p id="scope">Try a fictional return and watch each decision. The demo never issues a refund.</p>
+  <div class="desk">
+    <section class="chat" aria-label="Returns conversation">
+      <div class="bar"><h2><span class="symbol" aria-hidden="true">✳</span> Returns assistant</h2><button id="restart">Start over</button></div>
+      <div id="thread" role="log" aria-label="Messages" aria-live="polite" tabindex="0"></div>
+      <div id="receipt" role="status" aria-atomic="true"></div>
+      <div id="choices" aria-label="Suggested messages"></div>
+      <form><label for="input">Your message</label><input id="input" name="message" maxlength="240" autocomplete="off" placeholder="Type a sample request…" required><button id="send">Send ↑</button></form>
+      <p class="note">Use sample orders only. Keep personal details out of chat.</p>
+    </section>
+    <aside aria-label="Workflow details">
+      <h2>Behind the reply</h2>
+      <ol id="steps"></ol>
+      <details><summary>Inspect the event log</summary><ol id="events"></ol></details>
+      <a class="code" href="https://github.com/nitinnp/engineering-portfolio/tree/main/returns-assistant#readme">Run with a local language model ↗</a>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

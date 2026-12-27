@@ -1,0 +1,55 @@
+{
+  "opening_cents": 0,
+  "posted_cents": 26500,
+  "posted_count": 3,
+  "deliveries": [
+    {
+      "event_id": "evt-71",
+      "payment_id": "pay-04",
+      "cents": 12500,
+      "decision": "Post payment",
+      "change_cents": 12500,
+      "balance_cents": 12500
+    },
+    {
+      "event_id": "evt-71",
+      "payment_id": "pay-04",
+      "cents": 12500,
+      "decision": "Skip retry",
+      "change_cents": 0,
+      "balance_cents": 12500
+    },
+    {
+      "event_id": "evt-72",
+      "payment_id": "pay-05",
+      "cents": 8400,
+      "decision": "Post payment",
+      "change_cents": 8400,
+      "balance_cents": 20900
+    },
+    {
+      "event_id": "evt-73",
+      "payment_id": "pay-04",
+      "cents": 12500,
+      "decision": "Skip duplicate",
+      "change_cents": 0,
+      "balance_cents": 20900
+    },
+    {
+      "event_id": "evt-74",
+      "payment_id": "pay-06",
+      "cents": 5600,
+      "decision": "Post payment",
+      "change_cents": 5600,
+      "balance_cents": 26500
+    }
+  ],
+  "skipped": 2,
+  "review": 0,
+  "ledger_cents": {
+    "pay-04": 12500,
+    "pay-05": 8400,
+    "pay-06": 5600
+  },
+  "ledger_total_cents": 26500
+}

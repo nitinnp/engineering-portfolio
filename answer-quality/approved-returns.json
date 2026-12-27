@@ -1,0 +1,10 @@
+[
+  {
+    "response": 2,
+    "topic": "Returns",
+    "field": "answer",
+    "before": "60 days",
+    "after": "30 days",
+    "source": "DOC-2"
+  }
+]

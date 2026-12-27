@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "received": 5,
+    "routed": 4,
+    "manual_review": 1,
+    "overlaps": 0,
+    "by_team": {
+      "Business sales": 2,
+      "West": 1,
+      "Northeast": 1,
+      "Manual review": 1
+    }
+  },
+  "decisions": [
+    {
+      "id": "L-01",
+      "state": "NJ",
+      "segment": "Business",
+      "team": "Business sales",
+      "rule": "business"
+    },
+    {
+      "id": "L-02",
+      "state": "CA",
+      "segment": "Personal",
+      "team": "West",
+      "rule": "personal-ca"
+    },
+    {
+      "id": "L-03",
+      "state": "NY",
+      "segment": "Personal",
+      "team": "Northeast",
+      "rule": "personal-ne"
+    },
+    {
+      "id": "L-04",
+      "state": "TX",
+      "segment": "Business",
+      "team": "Business sales",
+      "rule": "business"
+    },
+    {
+      "id": "L-05",
+      "state": "Missing",
+      "segment": "Personal",
+      "team": "Manual review",
+      "rule": null,
+      "reason": "Missing state"
+    }
+  ]
+}

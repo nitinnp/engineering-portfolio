@@ -1,0 +1,129 @@
+name: Verify examples
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  data_platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test PySpark reconciliation and data quality
+        working-directory: databricks-commissions
+        env:
+          SPARK_LOCAL_IP: '127.0.0.1'
+        run: |
+          python -m pip install -r requirements.txt
+          python -B -m unittest -v test_commissions
+  spring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Verify Spring Boot reconciliation and OpenAPI
+        working-directory: spring-commissions
+        run: mvn -B --no-transfer-progress test
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test Python policies, Java handlers and JavaScript rules
+        run: python verify.py --polyglot
+      - name: Exercise the Java API over HTTP
+        run: sh java-claims-api/demo.sh test-http
+      - name: Test LangChain and LangGraph adapters
+        working-directory: ai-orchestration
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest -v test_frameworks
+          python retrieval.py
+          python routing.py
+      - name: Test and build React
+        working-directory: react-operations
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+      - name: Compile Angular with strict templates
+        working-directory: angular-release-planner
+        run: |
+          npm install --no-fund --no-audit
+          npm run build -- --base-href ./
+      - name: Compile and test the permission registry on a local EVM
+        working-directory: evm-grants
+        run: |
+          npm install --no-fund --no-audit
+          npm test
+      - name: Typecheck and export the React Native app for web, Android and iOS
+        working-directory: mobile-booking
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          npm install --no-fund --no-audit
+          npm run typecheck
+          npm test
+          npm run build
+          npm run bundle
+      - name: Assemble and validate the code viewer
+        run: |
+          python portfolio/build.py
+          node --check dist/projects.js
+          node --check dist/site.js
+          test -s dist/returns/chat.css
+          node --check dist/returns/chat.js
+          RETURNS_BUILD=1 node --test returns-assistant/chat.test.cjs
+          node --test portfolio/lab.test.cjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  publish:
+    needs: [verify, spring, data_platform]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the tested site
+        id: deployment
+        uses: actions/deploy-pages@v4

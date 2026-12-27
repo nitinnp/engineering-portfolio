@@ -1,0 +1,9 @@
+{
+  "version": "RET-30-v1",
+  "policy_days": 30,
+  "as_of": "2026-06-30",
+  "orders": {
+    "ORD-1042": {"item": "headphones", "delivery": "2026-06-18"},
+    "ORD-1088": {"item": "keyboard", "delivery": "2026-05-16"}
+  }
+}

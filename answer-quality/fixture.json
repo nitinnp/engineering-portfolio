@@ -1,0 +1,16 @@
+{
+  "checks": ["answer", "source", "escalated"],
+  "facts": {
+    "Shipping": {"answer": "2 days", "source": "DOC-1"},
+    "Returns": {"answer": "30 days", "source": "DOC-2"},
+    "Warranty": {"answer": "1 year", "source": "DOC-3"},
+    "Replacement": {"answer": "7 days", "source": "DOC-4"}
+  },
+  "responses": [
+    {"topic": "Shipping", "answer": "2 days", "source": "DOC-1", "escalated": false},
+    {"topic": "Returns", "answer": "60 days", "source": "DOC-2", "escalated": false},
+    {"topic": "Warranty", "answer": "1 year", "source": "", "escalated": false},
+    {"topic": "Cancellation", "answer": "Unknown", "source": "", "escalated": true},
+    {"topic": "Replacement", "answer": "7 days", "source": "DOC-4", "escalated": false}
+  ]
+}

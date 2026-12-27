@@ -1,0 +1,12 @@
+{
+  "name": "finalized-content-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline access projection and loopback content API for simulated EVM events",
+  "type": "module",
+  "engines": { "node": ">=18.14" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test access.test.mjs"
+  }
+}

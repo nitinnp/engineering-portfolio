@@ -1,0 +1,124 @@
+{
+  "chainId": 31337,
+  "headBlock": 720,
+  "finalizedBlock": 716,
+  "observedAt": 1767225600,
+  "catalog": [
+    {
+      "id": "brief",
+      "title": "Release brief",
+      "body": "Review the rollout checklist before enabling the pilot.",
+      "hidden": false
+    },
+    {
+      "id": "estimate",
+      "title": "Work estimate",
+      "body": "The next iteration includes a review session.",
+      "hidden": false
+    },
+    {
+      "id": "draft",
+      "title": "Editorial draft",
+      "body": "A revised outline is awaiting review.",
+      "hidden": true
+    },
+    {
+      "id": "minutes",
+      "title": "Planning minutes",
+      "body": "The group agreed to shorten the pilot.",
+      "hidden": false
+    },
+    {
+      "id": "forecast",
+      "title": "Capacity forecast",
+      "body": "Review volume is expected to rise.",
+      "hidden": false
+    },
+    {
+      "id": "appendix",
+      "title": "Technical appendix",
+      "body": "The pilot uses a read-only replica.",
+      "hidden": false
+    }
+  ],
+  "logs": [
+    {
+      "blockNumber": 709,
+      "logIndex": 2,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessRevoked",
+      "contentId": "estimate",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "blockNumber": 716,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "brief",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767229200
+    },
+    {
+      "blockNumber": 709,
+      "logIndex": 1,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "estimate",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767229200
+    },
+    {
+      "blockNumber": 710,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "draft",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767229200
+    },
+    {
+      "blockNumber": 711,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "minutes",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767225600
+    },
+    {
+      "blockNumber": 717,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "forecast",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767229200
+    },
+    {
+      "blockNumber": 712,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessGranted",
+      "contentId": "appendix",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": 1767229200
+    },
+    {
+      "blockNumber": 718,
+      "logIndex": 0,
+      "address": "0x1111111111111111111111111111111111111111",
+      "removed": false,
+      "name": "AccessRevoked",
+      "contentId": "appendix",
+      "viewer": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

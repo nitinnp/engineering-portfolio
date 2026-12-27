@@ -1,0 +1,105 @@
+{
+  "model": "last",
+  "lookback_days": 30,
+  "summary": {
+    "orders": 6,
+    "net_cents": 64500,
+    "campaign_net_cents": 40000,
+    "unassigned_net_cents": 24500,
+    "reported_spend_cents": 11000
+  },
+  "campaigns": [
+    {
+      "source": "newsletter",
+      "medium": "email",
+      "campaign": "renewals",
+      "orders": 1,
+      "net_cents": 22000,
+      "spend_cents": 2000,
+      "roas": 11.0
+    },
+    {
+      "source": "search",
+      "medium": "cpc",
+      "campaign": "spring",
+      "orders": 1,
+      "net_cents": 18000,
+      "spend_cents": 6000,
+      "roas": 3.0
+    },
+    {
+      "source": "community",
+      "medium": "social",
+      "campaign": "launch",
+      "orders": 1,
+      "net_cents": 0,
+      "spend_cents": null,
+      "roas": null
+    },
+    {
+      "source": "display",
+      "medium": "banner",
+      "campaign": "retarget",
+      "orders": 0,
+      "net_cents": 0,
+      "spend_cents": 3000,
+      "roas": 0.0
+    }
+  ],
+  "audit": [
+    {
+      "order_id": "O01",
+      "visit_id": "V02",
+      "kind": "tagged",
+      "source": "newsletter",
+      "medium": "email",
+      "campaign": "renewals",
+      "net_cents": 22000
+    },
+    {
+      "order_id": "O02",
+      "visit_id": "V04",
+      "kind": "tagged",
+      "source": "search",
+      "medium": "cpc",
+      "campaign": "spring",
+      "net_cents": 18000
+    },
+    {
+      "order_id": "O03",
+      "visit_id": "V05",
+      "kind": "untagged",
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "net_cents": 5000
+    },
+    {
+      "order_id": "O04",
+      "visit_id": null,
+      "kind": "unmatched",
+      "source": null,
+      "medium": null,
+      "campaign": null,
+      "net_cents": 12000
+    },
+    {
+      "order_id": "O05",
+      "visit_id": "V07",
+      "kind": "incomplete",
+      "source": "partner",
+      "medium": "referral",
+      "campaign": "",
+      "net_cents": 7500
+    },
+    {
+      "order_id": "O06",
+      "visit_id": "V08",
+      "kind": "tagged",
+      "source": "community",
+      "medium": "social",
+      "campaign": "launch",
+      "net_cents": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+receipt_id,invoice_id,amount
+R-1,INV-101,480.00
+R-2,INV-102,740.00
+R-3,INV-103,100.00
+R-4,INV-103,150.00
+R-5,INV-105,350.00
